@@ -45,7 +45,7 @@
     <div class="game-container" id="gameArea">Сүрөттөр жүктөлүүдө...</div>
 
     <div class="leaderboard">
-        <h3>🏆 РЕЙТИНГ (ТОП КЫЗДАР)</h3>
+        <h3>🏆 РЕЙТИНГ (ТОП АДАМДАР)</h3>
         <div id="leaderList">Тизме бош...</div>
     </div>
 
@@ -57,13 +57,13 @@
             <button class="action-btn" onclick="checkAdmin()">Кирүү</button>
         </div>
         <div id="addSection" style="display:none;">
-            <input type="text" id="newName" placeholder="Кыздын аты">
+            <input type="text" id="newName" placeholder=" аты">
             <input type="file" id="fileInput" accept="image/*" style="display:none;">
             <button class="action-btn" style="background:#30363d" onclick="document.getElementById('fileInput').click()">📸 Сүрөт тандоо</button>
             <p id="fileStatus" style="font-size: 12px; color: #8b949e;"></p>
             <button class="action-btn" onclick="uploadToFirebase()">Базага кошуу</button>
             <hr style="border: 0.5px solid #30363d; margin: 20px 0;">
-            <h4 style="color: #f85149; text-align: left; margin: 5px 0;">Кыздарды өчүрүү:</h4>
+            <h4 style="color: #f85149; text-align: left; margin: 5px 0;">адамдарды  өчүрүү:</h4>
             <div id="adminDeleteList" style="max-height: 200px; overflow-y: auto; background: #0d1117; padding: 5px; border-radius: 8px; border: 1px solid #333;">
             </div>
         </div>
@@ -139,7 +139,7 @@
         }
 
         function deletePlayer(id) {
-            if (confirm("Бул кызды өчүрүүнү каалайсызбы?")) {
+            if (confirm("Бул адамды өчүрүүнү каалайсызбы?")) {
                 db.ref('players/' + id).remove()
                     .then(() => alert("Өчүрүлдү!"))
                     .catch((err) => alert("Ката: " + err.message));
